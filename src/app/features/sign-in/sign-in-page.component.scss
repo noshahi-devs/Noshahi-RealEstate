@@ -1,0 +1,191 @@
+.signin-hero {
+  position: relative;
+  min-height: 100dvh;
+  padding: 120px 0 90px;
+  background:
+    linear-gradient(125deg, rgba(122, 77, 232, 0.9), rgba(91, 59, 183, 0.74)),
+    url("https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=1900&q=80");
+  background-size: cover;
+  background-position: center;
+  color: #f9f6f0;
+  overflow: hidden;
+}
+
+.signin-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 12% 20%, rgba(182, 109, 255, 0.35), transparent 45%),
+    radial-gradient(circle at 85% 10%, rgba(255, 255, 255, 0.12), transparent 35%);
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 999px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.4), rgba(182, 109, 255, 0.15));
+  opacity: 0.75;
+  animation: float 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hero-orb-1 {
+  width: 420px;
+  height: 420px;
+  top: -140px;
+  right: -120px;
+}
+
+.hero-orb-2 {
+  width: 300px;
+  height: 300px;
+  bottom: -120px;
+  left: -100px;
+  animation-delay: -4s;
+}
+
+.signin-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 3rem;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.signin-copy h1 {
+  margin: 0.9rem 0 1rem;
+  font-size: 3.2rem;
+  line-height: 1.05;
+  color: #fff;
+}
+
+.signin-copy p {
+  margin: 0 auto 1.5rem 0;
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 540px;
+}
+
+.signin-benefits {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.benefit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.signin-card {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: var(--radius-lg);
+  padding: 2.4rem;
+  box-shadow: var(--shadow-lg);
+  color: var(--text-main);
+}
+
+.signin-card h2 {
+  margin-top: 1rem;
+  font-size: 2rem;
+}
+
+.signin-form {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.signin-form label {
+  display: grid;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.signin-form span {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.signin-form input,
+.signin-form select {
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  padding: 0.75rem 1rem;
+}
+
+.signin-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.signin-footer a {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@media (max-width: 992px) {
+  .signin-hero {
+    padding: 90px 0 80px;
+  }
+
+  .signin-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .signin-copy h1 {
+    font-size: 2.6rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .signin-hero {
+    padding: 70px 0 70px;
+  }
+
+  .signin-copy h1 {
+    font-size: 2.2rem;
+  }
+
+  .signin-card {
+    padding: 1.8rem;
+  }
+
+  .signin-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+

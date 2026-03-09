@@ -1,0 +1,135 @@
+<section class="portal-hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="hero-eyebrow"><i class="fa-solid fa-lock"></i> Secure portal access</span>
+      <h1>One private workspace for buyers, agents, and admins.</h1>
+      <p>
+        Manage verified listings, shortlists, approvals, and client workflows in a unified premium dashboard built for
+        Pakistan's property market.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" routerLink="/sign-in">Choose your portal</a>
+        <a class="btn btn-outline-light btn-lg" routerLink="/explore">Explore listings</a>
+      </div>
+      <div class="hero-stats">
+        @for (stat of stats; track stat.label) {
+          <div class="stat-chip">
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.label }}</span>
+            <small>{{ stat.detail }}</small>
+          </div>
+        }
+      </div>
+    </div>
+
+    <aside class="hero-panel">
+      <p class="eyebrow"><i class="fa-solid fa-user-shield"></i> Portal preview</p>
+      <h3>Keep every deal on a single timeline.</h3>
+      <p class="text-muted small">
+        Track document verification, client communication, and closing milestones with full transparency.
+      </p>
+      <div class="hero-panel-actions">
+        <a class="btn btn-outline-primary" routerLink="/projects">View projects</a>
+        <a class="btn btn-primary" routerLink="/sign-in">Request access</a>
+      </div>
+      <div class="hero-panel-tags">
+        <span>Buyer pipeline</span>
+        <span>Agent SLA</span>
+        <span>Admin approvals</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<main class="container page">
+  <section class="feature-strip section-space">
+    <div class="section-head">
+      <div>
+        <h2>Designed for verified workflows</h2>
+        <p class="text-muted small">Every portal comes with data, approvals, and transparent handover tracking.</p>
+      </div>
+      <a class="btn btn-outline-primary btn-sm" routerLink="/insights">Read market insights</a>
+    </div>
+    <div class="feature-grid">
+      @for (feature of features; track feature.title) {
+        <article class="feature-card">
+          <div class="icon"><i class="{{ feature.icon }}"></i></div>
+          <h3>{{ feature.title }}</h3>
+          <p class="text-muted small">{{ feature.detail }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="roles" class="role-section section-space">
+    <div class="section-head">
+      <div>
+        <h2>Select your portal role</h2>
+        <p class="text-muted small">Choose the dashboard that aligns with your workflow and responsibilities.</p>
+      </div>
+    </div>
+    <div class="role-grid">
+      @for (role of roles; track role.title) {
+        <article class="role-card" [class]="role.tone">
+          <h3>{{ role.title }}</h3>
+          <p class="text-muted small">{{ role.detail }}</p>
+          <a
+            class="btn btn-light"
+            routerLink="/sign-in"
+            [queryParams]="{ role: role.title.split(' ')[0].toLowerCase() }"
+          >
+            {{ role.cta }}
+          </a>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="request" class="request-section section-space">
+    <div class="request-card">
+      <div>
+        <p class="eyebrow"><i class="fa-solid fa-paper-plane"></i> Request access</p>
+        <h2>Get a private portal walkthrough.</h2>
+        <p class="text-muted small">
+          Tell us your preferred role, city, and inventory focus. We will schedule a portal demo within 24 hours.
+        </p>
+      </div>
+      <form class="request-form">
+        <label>
+          <span>Full name</span>
+          <input type="text" placeholder="Your name">
+        </label>
+        <label>
+          <span>Email</span>
+          <input type="email" placeholder="name@email.com">
+        </label>
+        <label>
+          <span>Role</span>
+          <select>
+            <option>Buyer</option>
+            <option>Agent</option>
+            <option>Admin</option>
+          </select>
+        </label>
+        <label>
+          <span>City</span>
+          <input type="text" placeholder="Preferred city">
+        </label>
+        <a class="btn btn-primary btn-lg" routerLink="/sign-in">Request access</a>
+      </form>
+    </div>
+  </section>
+
+  <section class="cta-banner section-space">
+    <div class="cta-content">
+      <h2>Secure your verified pipeline.</h2>
+      <p>Portal access includes advisor support, market data, and workflow automation.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-light btn-lg" routerLink="/explore">Browse verified listings</a>
+      <a class="btn btn-outline-light btn-lg" routerLink="/projects">See launches</a>
+    </div>
+  </section>
+</main>

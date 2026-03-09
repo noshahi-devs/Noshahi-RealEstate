@@ -1,0 +1,45 @@
+.placeholder {
+  padding: 5rem 0 7rem;
+}
+
+.placeholder-card {
+  max-width: 56rem;
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+}
+
+.placeholder-card h1 {
+  margin-top: 1rem;
+  font-size: clamp(3rem, 5vw, 4.8rem);
+  max-width: 11ch;
+}
+
+.placeholder-card p:not(.eyebrow) {
+  max-width: 40rem;
+  margin-top: 1rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
+.placeholder-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.8rem;
+}
+
+@media (max-width: 720px) {
+  .placeholder {
+    padding: 3rem 0 5rem;
+  }
+
+  .placeholder-card {
+    padding: 1.2rem;
+  }
+
+  .placeholder-actions {
+    flex-direction: column;
+  }
+}
+
+

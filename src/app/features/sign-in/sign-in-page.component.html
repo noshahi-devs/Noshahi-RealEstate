@@ -1,0 +1,74 @@
+<section class="signin-hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="container signin-grid">
+    <div class="signin-copy">
+      <span class="hero-eyebrow"><i class="fa-solid fa-shield-keyhole"></i> Secure sign in</span>
+      <h1>Welcome back to your Noshahi portal.</h1>
+      <p>
+        Access verified inventory, advisor workflows, and admin approvals through a single secure login.
+      </p>
+      <div class="signin-benefits">
+        <div class="benefit">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Verified listings only</span>
+        </div>
+        <div class="benefit">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Role-based dashboards</span>
+        </div>
+        <div class="benefit">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Private advisor support</span>
+        </div>
+      </div>
+    </div>
+
+    <aside class="signin-card">
+      <p class="eyebrow"><i class="fa-solid fa-user-lock"></i> Portal access</p>
+      <h2>Sign in to continue</h2>
+      <form class="signin-form" (submit)="signIn($event)">
+        <label>
+          <span>Email address</span>
+          <input
+            type="email"
+            placeholder="name@email.com"
+            [ngModel]="email()"
+            (ngModelChange)="email.set($event)"
+            name="email"
+            required
+          >
+        </label>
+        <label>
+          <span>Password</span>
+          <input
+            type="password"
+            placeholder="Enter your password"
+            [ngModel]="password()"
+            (ngModelChange)="password.set($event)"
+            name="password"
+            required
+          >
+        </label>
+        <label>
+          <span>Portal role</span>
+          <select
+            [ngModel]="selectedRole()"
+            (ngModelChange)="updateRole($event)"
+            name="role"
+          >
+            @for (role of roles; track role.value) {
+              <option [value]="role.value">{{ role.label }}</option>
+            }
+          </select>
+        </label>
+        <button class="btn btn-primary btn-lg" type="submit">Sign in</button>
+      </form>
+      <div class="signin-footer">
+        <a routerLink="/sign-in">Request access</a>
+        <a routerLink="/explore">Browse listings</a>
+      </div>
+    </aside>
+  </div>
+</section>
+

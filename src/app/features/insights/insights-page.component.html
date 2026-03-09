@@ -1,0 +1,112 @@
+<section class="insights-hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="hero-eyebrow"><i class="fa-solid fa-pen-nib"></i> Editorial intelligence</span>
+      <h1>Market signals and insights that guide confident property decisions.</h1>
+      <p>
+        Stay ahead with verified data, city-level analysis, and buyer behavior trends curated by the Noshahi market
+        desk.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#insightList">Browse insights</a>
+        <a class="btn btn-outline-light btn-lg" routerLink="/explore">Explore cities</a>
+      </div>
+      <div class="hero-stats">
+        @for (stat of stats; track stat.label) {
+          <div class="stat-chip">
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.label }}</span>
+            <small>{{ stat.detail }}</small>
+          </div>
+        }
+      </div>
+    </div>
+
+    <aside class="hero-panel">
+      <p class="eyebrow"><i class="fa-solid fa-chart-line"></i> Weekly brief</p>
+      <h3>Karachi demand lifts 8% in high-rise rentals.</h3>
+      <p class="text-muted small">
+        New leasing interest is rising in Clifton, DHA, and PECHS. Investors are prioritizing high-amenity towers with
+        strong concierge services.
+      </p>
+      <div class="hero-panel-actions">
+        <a class="btn btn-outline-primary" routerLink="/sign-in">Get the full report</a>
+        <a class="btn btn-primary" href="#insightList">See insights</a>
+      </div>
+      <div class="hero-panel-tags">
+        <span>Rental Yield</span>
+        <span>Karachi</span>
+        <span>2026 Outlook</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<main class="container page">
+  <section class="section-space" id="insightList">
+    <div class="section-head">
+      <div>
+        <h2>Latest Insights</h2>
+        <p class="text-muted small">Editorial guidance, market briefs, and product strategy updates.</p>
+      </div>
+      <a class="btn btn-outline-primary btn-sm" routerLink="/sign-in">Subscribe for weekly briefs</a>
+    </div>
+
+    <div class="tag-row">
+      @for (tag of tags(); track tag.label) {
+        <button
+          class="chip"
+          type="button"
+          [class.active]="tag.active"
+          (click)="setTag(tag.label)"
+        >
+          {{ tag.label }}
+        </button>
+      }
+    </div>
+
+    <div class="insight-grid">
+      @for (insight of insights(); track insight.id) {
+        <article class="insight-card">
+          <div class="meta">
+            <span class="badge">{{ insight.category }}</span>
+            <span>{{ insight.date }} - {{ insight.readTime }}</span>
+          </div>
+          <h3>{{ insight.title }}</h3>
+          <p class="text-muted small">{{ insight.summary }}</p>
+          <div class="insight-footer">
+            <strong>{{ insight.author }}</strong>
+            <a class="btn btn-outline-primary btn-sm" [routerLink]="['/insights', insight.id]">Read full brief</a>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="editorial section-space">
+    <div class="editorial-card">
+      <div>
+        <p class="eyebrow"><i class="fa-solid fa-microphone-lines"></i> Advisor interviews</p>
+        <h2>Hear directly from market insiders.</h2>
+        <p class="text-muted small">
+          Weekly interviews with senior advisors covering pricing shifts, buyer signals, and investment corridors.
+        </p>
+      </div>
+      <a class="btn btn-primary btn-lg" routerLink="/sign-in">Join the briefing</a>
+    </div>
+  </section>
+
+  <section class="cta-banner section-space">
+    <div class="cta-content">
+      <h2>Ready to build your investment thesis?</h2>
+      <p>Use our data-backed briefs to guide your next acquisition.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-light btn-lg" routerLink="/sign-in">Book a strategy call</a>
+      <a class="btn btn-outline-light btn-lg" routerLink="/explore">Explore opportunities</a>
+    </div>
+  </section>
+</main>
+

@@ -1,0 +1,278 @@
+<section class="explore-hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="hero-eyebrow"><i class="fa-solid fa-compass"></i> Explore by city</span>
+      <h1>Design your next move with real market intelligence.</h1>
+      <p>
+        Discover neighborhoods, pricing corridors, and investment-ready inventory curated by local advisors.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#cityGrid">Browse cities</a>
+        <a class="btn btn-outline-light btn-lg" href="#listings">View listings</a>
+      </div>
+      <div class="hero-stats">
+        @for (stat of exploreStats; track stat.label) {
+          <div class="stat-chip">
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.label }}</span>
+            <small>{{ stat.detail }}</small>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="panel-head">
+        <small>Explore filters</small>
+        <h3>Refine your property hunt</h3>
+        <span class="panel-count">{{ totalVisible() }} matches</span>
+      </div>
+
+      <form class="filter-grid" (ngSubmit)="openMap()">
+        <label class="field">
+          <span><i class="fa-solid fa-location-dot"></i> City</span>
+          <select [ngModel]="selectedCity()" (ngModelChange)="updateCity($event)" name="city">
+            @for (city of cityOptions; track city) {
+              <option [value]="city">{{ city }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field">
+          <span><i class="fa-solid fa-map"></i> Area</span>
+          <input
+            type="text"
+            placeholder="Enter area"
+            [ngModel]="selectedArea()"
+            (ngModelChange)="updateArea($event)"
+            name="area"
+          >
+        </label>
+
+        <label class="field">
+          <span><i class="fa-solid fa-house-chimney"></i> Type</span>
+          <select [ngModel]="selectedType()" (ngModelChange)="updateType($event)" name="type">
+            @for (type of typeOptions; track type) {
+              <option [value]="type">{{ type }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field">
+          <span><i class="fa-solid fa-briefcase"></i> Intent</span>
+          <select [ngModel]="selectedIntent()" (ngModelChange)="updateIntent($event)" name="intent">
+            @for (intent of intentOptions; track intent) {
+              <option [value]="intent">{{ intent }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field full">
+          <span><i class="fa-solid fa-money-bill-wave"></i> Budget Range</span>
+          <input
+            type="number"
+            placeholder="Max budget (PKR)"
+            [ngModel]="maxBudget()"
+            (ngModelChange)="updateBudget($event)"
+            name="budget"
+          >
+        </label>
+
+        <div class="quick-tags">
+          <button
+            type="button"
+            class="chip"
+            [class.active]="selectedIntent() === 'Buy'"
+            (click)="updateIntent('Buy')"
+          >
+            Buy focused
+          </button>
+          <button
+            type="button"
+            class="chip"
+            [class.active]="selectedIntent() === 'Rent'"
+            (click)="updateIntent('Rent')"
+          >
+            Rental yield
+          </button>
+          <button type="submit" class="btn btn-success">Show on map</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  @if (mapSrc()) {
+    <div class="map-section">
+      <button class="btn-close-map" type="button" (click)="closeMap()" aria-label="Close map">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="panel map-panel">
+        <iframe
+          [src]="mapSrc()"
+          width="100%"
+          height="320"
+          title="Map preview"
+          style="border:0;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  }
+</section>
+
+<main class="container page">
+  <section class="market-strip section-space">
+    <div class="market-head">
+      <div>
+        <h2>Market Pulse</h2>
+        <p class="text-muted small">Snapshot of demand, price stability, and absorption in top corridors.</p>
+      </div>
+      <a class="btn btn-outline-primary btn-sm" routerLink="/projects">View launch pipeline</a>
+    </div>
+    <div class="market-grid">
+      @for (theme of themes; track theme.title) {
+        <article class="market-card">
+          <div class="icon"><i class="{{ theme.icon }}"></i></div>
+          <h3>{{ theme.title }}</h3>
+          <p class="text-muted small">{{ theme.detail }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="cityGrid" class="section-space">
+    <div class="section-head">
+      <div>
+        <h2>City Spotlights</h2>
+        <p class="text-muted small">Where buyers and investors are most active right now.</p>
+      </div>
+    </div>
+    <div class="city-grid">
+      @for (city of cities; track city.name) {
+        <article class="city-card">
+          <div class="city-thumb" [style.background-image]="'url(' + city.image + ')'"></div>
+          <div class="city-body">
+            <span class="city-region">{{ city.region }}</span>
+            <h3>{{ city.name }}</h3>
+            <p class="text-muted small">{{ city.summary }}</p>
+            <strong>{{ city.averagePrice }}</strong>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section id="listings" class="section-space">
+    <div class="section-head">
+      <div>
+        <h2>Trending Listings</h2>
+        <p class="text-muted small">Hand-picked inventory matching your filters.</p>
+      </div>
+      <span class="badge badge-verified">{{ totalVisible() }} available</span>
+    </div>
+
+    @if (filteredListings().length) {
+      <div class="listing-grid">
+        @for (listing of filteredListings(); track listing.id) {
+          <article class="listing-card">
+            <div class="listing-thumb" [style.background-image]="'url(' + listing.image + ')'">
+              <div class="listing-badges">
+                @if (listing.featured) {
+                  <span class="badge">Featured</span>
+                }
+                @if (listing.verified) {
+                  <span class="badge badge-verified">Verified</span>
+                }
+              </div>
+            </div>
+            <div class="listing-body">
+              <div class="meta">
+                <span><i class="fa-solid fa-location-dot"></i> {{ listing.city }}, {{ listing.area }}</span>
+                <span>{{ listing.intent }}</span>
+              </div>
+              <h3>{{ listing.title }}</h3>
+              <p class="text-muted small">{{ listing.summary }}</p>
+              <div class="listing-specs">
+                <span>{{ listing.type }}</span>
+                <span>{{ listing.beds }} beds</span>
+                <span>{{ listing.baths }} baths</span>
+              </div>
+              <div class="listing-footer">
+                <strong class="price">{{ formatPrice(listing.price) }}</strong>
+                <a class="btn btn-primary btn-sm" [routerLink]="['/request', listing.id]">Request details</a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="panel empty-state">
+        <h3>No listings match this combination.</h3>
+        <p class="text-muted">Adjust the city, intent, or budget to see more inventory.</p>
+      </div>
+    }
+  </section>
+
+  <section class="section-space">
+    <div class="section-head">
+      <div>
+        <h2>Neighborhood Picks</h2>
+        <p class="text-muted small">Shortlisted submarkets with momentum and lifestyle fit.</p>
+      </div>
+    </div>
+    <div class="neighborhood-grid">
+      @for (hood of neighborhoods; track hood.name) {
+        <article class="neighborhood-card">
+          <div class="neighborhood-thumb" [style.background-image]="'url(' + hood.image + ')'"></div>
+          <div class="neighborhood-body">
+            <span class="badge">{{ hood.tag }}</span>
+            <h3>{{ hood.name }}</h3>
+            <p class="text-muted small">{{ hood.city }}</p>
+            <div class="neighborhood-metrics">
+              <span>{{ hood.price }}</span>
+              <strong>{{ hood.growth }}</strong>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="insight-section section-space">
+    <div class="section-head">
+      <div>
+        <h2>Advisor Insights</h2>
+        <p class="text-muted small">Two quick reads to guide your next step.</p>
+      </div>
+      <a class="btn btn-outline-primary btn-sm" routerLink="/insights">See all insights</a>
+    </div>
+    <div class="insight-grid">
+      @for (story of insights; track story.id) {
+        <article class="insight-card">
+          <div class="meta">
+            <span class="badge">{{ story.category }}</span>
+            <span>{{ story.date }} - {{ story.readTime }}</span>
+          </div>
+          <h3>{{ story.title }}</h3>
+          <p class="text-muted small">{{ story.summary }}</p>
+          <strong>{{ story.author }}</strong>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="cta-banner section-space">
+    <div class="cta-content">
+      <h2>Need a tailored shortlist?</h2>
+      <p>Tell us your timeline and budget, and our advisors will prepare a private selection.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-light btn-lg" routerLink="/sign-in">Start consultation</a>
+      <a class="btn btn-outline-light btn-lg" href="#listings">Browse inventory</a>
+    </div>
+  </section>
+</main>
+

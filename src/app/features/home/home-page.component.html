@@ -1,0 +1,430 @@
+<section class="hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="hero-eyebrow"><i class="fa-solid fa-shield-halved"></i> Trusted Property Advisors</span>
+      <h1>Find Your Dream Home</h1>
+      <p>
+        Verified listings, expert guidance, and premium investment opportunities across Pakistan's most promising
+        neighborhoods.
+      </p>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="#featured">Browse Listings</a>
+        <a class="btn btn-outline-light btn-lg" href="#projects">New Launches</a>
+      </div>
+
+      <div class="hero-stats">
+        @for (stat of stats; track stat.label) {
+          <div class="stat-chip">
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.label }}</span>
+            <small>{{ stat.detail }}</small>
+          </div>
+        }
+      </div>
+
+      <div class="hero-trust">
+        <div class="trust-item"><i class="fa-solid fa-circle-check"></i> Title &amp; Doc Screening</div>
+        <div class="trust-item"><i class="fa-solid fa-key"></i> On-Ground Visits</div>
+        <div class="trust-item"><i class="fa-solid fa-bolt"></i> Same-Day Shortlists</div>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="panel-head">
+        <small>Start your search</small>
+        <h3>Find the right property today</h3>
+        <span class="panel-count">{{ totalVisible() }} units available</span>
+      </div>
+
+      <form class="hero-search" (ngSubmit)="openMap()">
+        <div class="field">
+          <label for="city"><i class="fa-solid fa-location-dot"></i> Location</label>
+          <select id="city" [ngModel]="selectedCity()" (ngModelChange)="updateCity($event)" name="city">
+            @for (city of cityOptions; track city) {
+              <option [value]="city">{{ city }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="area"><i class="fa-solid fa-map"></i> Area</label>
+          <input
+            id="area"
+            type="text"
+            placeholder="Enter area"
+            [ngModel]="selectedArea()"
+            (ngModelChange)="updateArea($event)"
+            name="area"
+          >
+        </div>
+
+        <div class="field">
+          <label for="type"><i class="fa-solid fa-house-chimney"></i> Type</label>
+          <select id="type" [ngModel]="selectedType()" (ngModelChange)="updateType($event)" name="type">
+            @for (type of typeOptions; track type) {
+              <option [value]="type">{{ type }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="budget"><i class="fa-solid fa-money-bill-wave"></i> Budget Range</label>
+          <input
+            id="budget"
+            type="number"
+            placeholder="Max budget (PKR)"
+            [ngModel]="maxBudget()"
+            (ngModelChange)="updateBudget($event)"
+            name="budget"
+          >
+        </div>
+
+        <button class="btn btn-success" type="submit">Search Now</button>
+      </form>
+
+      <p class="hero-note">Need a custom shortlist? <a routerLink="/sign-in">Talk to a senior advisor</a></p>
+    </div>
+  </div>
+
+  @if (mapSrc()) {
+    <div class="map-section">
+      <button class="btn-close-map" type="button" (click)="closeMap()" aria-label="Close Map">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="panel map-panel">
+        <iframe
+          [src]="mapSrc()"
+          width="100%"
+          height="300"
+          title="Map preview"
+          style="border:0;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </div>
+  }
+</section>
+
+<main class="container page">
+  <section id="experience" class="value-strip section-space">
+    <div class="value-strip-head">
+      <div>
+        <h2>Designed for Confident Buyers</h2>
+        <p class="text-muted small">
+          On-ground verification and market intelligence so every decision feels clear.
+        </p>
+      </div>
+      <a class="btn btn-outline-primary" routerLink="/sign-in">Get a Strategy Call</a>
+    </div>
+    <div class="value-grid">
+      <article class="value-card">
+        <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <h3>Verified Titles</h3>
+        <p class="text-muted small">Legal screening, ownership checks, and documentation audits before you shortlist.</p>
+      </article>
+      <article class="value-card">
+        <div class="icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h3>Market Intelligence</h3>
+        <p class="text-muted small">Neighborhood pricing curves, rental yields, and growth indicators in one brief.</p>
+      </article>
+      <article class="value-card">
+        <div class="icon"><i class="fa-solid fa-handshake-angle"></i></div>
+        <h3>Concierge Touring</h3>
+        <p class="text-muted small">Guided visits and video walkthroughs scheduled around your availability.</p>
+      </article>
+      <article class="value-card">
+        <div class="icon"><i class="fa-solid fa-key"></i></div>
+        <h3>Smooth Handover</h3>
+        <p class="text-muted small">Negotiation support, transfer paperwork, and after-sale assistance.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="featured" class="section-space">
+    <div class="section-head">
+      <div>
+        <h2>Featured Properties</h2>
+        <p class="text-muted small">Discover our hand-picked listings for you.</p>
+      </div>
+      <span class="badge badge-verified">{{ totalVisible() }} units available</span>
+    </div>
+
+    @if (filteredListings().length) {
+      <div class="card-grid">
+        @for (listing of filteredListings(); track listing.id) {
+          <article class="card listing-card">
+            <div class="thumb" [style.background-image]="'url(' + listing.image + ')'">
+              <div class="card-badges">
+                @if (listing.featured) {
+                  <span class="badge">Featured</span>
+                }
+                @if (listing.verified) {
+                  <span class="badge badge-verified">Verified</span>
+                }
+              </div>
+            </div>
+            <div class="content">
+              <div class="meta">
+                <span><i class="fa-solid fa-location-dot"></i> {{ listing.city }}, {{ listing.area }}</span>
+                <span>{{ listing.intent }}</span>
+              </div>
+              <h3>{{ listing.title }}</h3>
+              <p class="text-muted small">{{ listing.summary }}</p>
+              <div class="listing-specs">
+                <span>{{ listing.type }}</span>
+                <span>{{ listing.beds }} beds</span>
+                <span>{{ listing.baths }} baths</span>
+              </div>
+              <div class="listing-footer">
+                <strong class="price">{{ formatPrice(listing.price) }}</strong>
+                <a class="btn btn-primary btn-sm" [routerLink]="['/request', listing.id]">Request details</a>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <div class="panel empty-state">
+        <h3>No listings match that combination yet.</h3>
+        <p class="text-muted">Try widening the city, area, or budget to preview more of the inventory.</p>
+      </div>
+    }
+  </section>
+
+  <section class="signature-section section-space">
+    <div class="section-head">
+      <div>
+        <h2>Signature Services</h2>
+        <p class="text-muted small">Concierge-level support from first shortlist to final keys.</p>
+      </div>
+      <span class="badge badge-verified">Premium Care</span>
+    </div>
+    <div class="signature-grid">
+      <article class="signature-card highlight">
+        <span class="badge">White-Glove</span>
+        <h3>Private Client Desk</h3>
+        <p>Dedicated advisors align your budget, lifestyle, and future plans with the right inventory.</p>
+        <div class="signature-metrics">
+          <div>
+            <strong>48 hrs</strong>
+            <span>Shortlist delivery</span>
+          </div>
+          <div>
+            <strong>1:1</strong>
+            <span>Advisor pairing</span>
+          </div>
+        </div>
+      </article>
+      <article class="signature-card">
+        <div class="icon"><i class="fa-solid fa-map-location-dot"></i></div>
+        <h3>Neighborhood Matchmaking</h3>
+        <p class="text-muted small">Lifestyle scoring to align schools, commute, and amenities with your wish list.</p>
+      </article>
+      <article class="signature-card">
+        <div class="icon"><i class="fa-solid fa-file-circle-check"></i></div>
+        <h3>Legal &amp; Finance Desk</h3>
+        <p class="text-muted small">Bank-ready documentation, valuation guidance, and transparent fee mapping.</p>
+      </article>
+      <article class="signature-card">
+        <div class="icon"><i class="fa-solid fa-people-roof"></i></div>
+        <h3>Move-In Concierge</h3>
+        <p class="text-muted small">Interior partners, renovation specialists, and maintenance coordination.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="projects" class="section-space">
+    <div class="section-head">
+      <div>
+        <h2>Upcoming Projects</h2>
+        <p class="text-muted small">Exclusive investment opportunities in new developments.</p>
+      </div>
+      <a class="btn btn-outline-primary btn-sm" routerLink="/projects">View all projects</a>
+    </div>
+    <div class="card-grid project-grid">
+      @for (project of projects; track project.id) {
+        <article class="card project-card">
+          <div class="thumb" [style.background-image]="'url(' + project.image + ')'"></div>
+          <div class="content">
+            <div class="meta">
+              <span><i class="fa-solid fa-location-dot"></i> {{ project.city }}</span>
+              <span>{{ project.completion }}</span>
+            </div>
+            <h3>{{ project.name }}</h3>
+            <p class="text-muted small">{{ project.blurb }}</p>
+            <div class="listing-footer">
+              <strong class="price">{{ project.startingPrice }}</strong>
+              <span class="badge badge-verified">{{ project.units }}</span>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="journey-section section-space">
+    <div class="section-head">
+      <div>
+        <h2>Your Investment Journey</h2>
+        <p class="text-muted small">A clear, guided path from discovery to closing.</p>
+      </div>
+    </div>
+    <div class="journey-grid">
+      <article class="journey-step">
+        <span class="step-count">01</span>
+        <h3>Vision Brief</h3>
+        <p class="text-muted small">Share your goals, budget, and timeline to craft a focused search.</p>
+      </article>
+      <article class="journey-step">
+        <span class="step-count">02</span>
+        <h3>Smart Shortlist</h3>
+        <p class="text-muted small">We curate properties with verified documentation and price rationality.</p>
+      </article>
+      <article class="journey-step">
+        <span class="step-count">03</span>
+        <h3>Guided Visits</h3>
+        <p class="text-muted small">Virtual tours or on-site walk-throughs with negotiators by your side.</p>
+      </article>
+      <article class="journey-step">
+        <span class="step-count">04</span>
+        <h3>Secure Closing</h3>
+        <p class="text-muted small">We handle paperwork, transfers, and handover planning.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section-space">
+    <div class="section-head">
+      <div>
+        <h2>Explore Cities</h2>
+        <p class="text-muted small">Find properties in Pakistan's top urban centers.</p>
+      </div>
+    </div>
+    <div class="card-grid city-grid">
+      @for (city of cities; track city.name) {
+        <article class="card city-card">
+          <div class="thumb" [style.background-image]="'url(' + city.image + ')'"></div>
+          <div class="content">
+            <span class="city-region">{{ city.region }}</span>
+            <h3>{{ city.name }}</h3>
+            <p class="text-muted small">{{ city.summary }}</p>
+            <strong>{{ city.averagePrice }}</strong>
+          </div>
+        </article>
+      }
+    </div>
+    <div class="section-action">
+      <a class="btn btn-outline-primary btn-lg" routerLink="/explore" fragment="cityGrid">
+        View all cities
+      </a>
+    </div>
+  </section>
+
+  <section class="stories-section section-space">
+    <div class="section-head">
+      <div>
+        <h2>Client Stories</h2>
+        <p class="text-muted small">Real experiences from homeowners and investors we guided.</p>
+      </div>
+    </div>
+    <div class="stories-grid">
+      <article class="story-card">
+        <div class="story-rating">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="story-quote">"The shortlist was so precise that we closed our DHA home in under two weeks."</p>
+        <div class="story-meta">
+          <strong>Mariah K.</strong>
+          <span>Homebuyer, Lahore</span>
+        </div>
+      </article>
+      <article class="story-card">
+        <div class="story-rating">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="story-quote">"Professional, data-driven, and honest about value. We felt protected throughout."</p>
+        <div class="story-meta">
+          <strong>Bilal N.</strong>
+          <span>Investor, Islamabad</span>
+        </div>
+      </article>
+      <article class="story-card">
+        <div class="story-rating">
+          <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i
+            class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+        </div>
+        <p class="story-quote">"Their legal desk and finance support saved us weeks. Smooth handover process."</p>
+        <div class="story-meta">
+          <strong>Huma S.</strong>
+          <span>Family Client, Karachi</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="insights" class="section-space">
+    <div class="section-head">
+      <div>
+        <h2>Latest Insights</h2>
+        <p class="text-muted small">Stay updated with the Pakistani real estate market.</p>
+      </div>
+      <a class="btn btn-outline-primary btn-sm" routerLink="/insights">View all insights</a>
+    </div>
+    <div class="card-grid insights-grid">
+      @for (story of insights; track story.id) {
+        <article class="card insight-card">
+          <div class="content">
+            <div class="meta">
+              <span class="badge">{{ story.category }}</span>
+              <span>{{ story.date }} - {{ story.readTime }}</span>
+            </div>
+            <h3>{{ story.title }}</h3>
+            <p class="text-muted small">{{ story.summary }}</p>
+            <strong>{{ story.author }}</strong>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="faq-section section-space">
+    <div class="section-head">
+      <div>
+        <h2>Frequently Asked Questions</h2>
+        <p class="text-muted small">Everything you need to start your property journey.</p>
+      </div>
+    </div>
+    <div class="faq-grid">
+      <details open>
+        <summary>How do you verify property listings?</summary>
+        <p>We perform title checks, documentation audits, and on-ground verification before a listing is marked verified.</p>
+      </details>
+      <details>
+        <summary>Can I get a shortlist within my budget?</summary>
+        <p>Yes. We align your budget with market intelligence and deliver tailored options in 48 hours.</p>
+      </details>
+      <details>
+        <summary>Do you help with transfer and closing?</summary>
+        <p>Our legal and finance desk assists with documentation, transfer, and handover coordination.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="cta-banner section-space">
+    <div class="cta-content">
+      <h2>Ready for a curated shortlist?</h2>
+      <p>Tell us your preferred city, budget, and timeline. Our advisors will deliver a private selection within 48 hours.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-light btn-lg" routerLink="/sign-in">Start Consultation</a>
+      <a class="btn btn-outline-light btn-lg" href="#experience">Quick Search</a>
+    </div>
+  </section>
+</main>
+

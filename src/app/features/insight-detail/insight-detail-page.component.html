@@ -1,0 +1,88 @@
+@if (insight(); as item) {
+  <section class="brief-hero">
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <span class="hero-eyebrow"><i class="fa-solid fa-book-open"></i> Read brief</span>
+        <h1>{{ item.title }}</h1>
+        <p class="hero-meta">
+          <span class="badge">{{ item.category }}</span>
+          <span>{{ item.date }} - {{ item.readTime }}</span>
+        </p>
+        <p class="hero-summary">{{ item.summary }}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" routerLink="/sign-in">Speak with an advisor</a>
+          <a class="btn btn-outline-light btn-lg" routerLink="/insights">Back to insights</a>
+        </div>
+      </div>
+
+      <aside class="hero-panel">
+        <p class="eyebrow"><i class="fa-solid fa-signal"></i> Key takeaways</p>
+        <ul>
+          <li><i class="fa-solid fa-circle-check"></i> Verified inventory builds early trust.</li>
+          <li><i class="fa-solid fa-circle-check"></i> Price clarity drives action faster.</li>
+          <li><i class="fa-solid fa-circle-check"></i> 24-hour response windows convert best.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <main class="container page">
+    <section class="brief-body section-space">
+      <div class="brief-content">
+        <p class="eyebrow"><i class="fa-solid fa-pen-nib"></i> Insight brief</p>
+        @for (section of sections(); track section.title) {
+          <article class="brief-section">
+            <h2>{{ section.title }}</h2>
+            <p class="text-muted">{{ section.body }}</p>
+          </article>
+        }
+      </div>
+
+      <aside class="brief-side">
+        <div class="side-card">
+          <h3>Request a custom brief</h3>
+          <p class="text-muted small">Tell us your city and budget. We will prepare a private summary for you.</p>
+          <a class="btn btn-outline-primary" routerLink="/sign-in">Request a brief</a>
+        </div>
+        <div class="side-card highlight">
+          <h3>Need verified inventory?</h3>
+          <p>Explore listings that align with this brief and book an advisory call.</p>
+          <a class="btn btn-light" routerLink="/explore">Browse listings</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-space">
+      <div class="section-head">
+        <div>
+          <h2>Related briefs</h2>
+          <p class="text-muted small">Keep reading the latest signals from our market desk.</p>
+        </div>
+      </div>
+      <div class="related-grid">
+        @for (related of relatedInsights(); track related.id) {
+          <article class="related-card">
+            <div class="related-meta">
+              <span class="badge">{{ related.category }}</span>
+              <span>{{ related.date }} - {{ related.readTime }}</span>
+            </div>
+            <h3>{{ related.title }}</h3>
+            <p class="text-muted small">{{ related.summary }}</p>
+            <a class="btn btn-outline-primary btn-sm" [routerLink]="['/insights', related.id]">Read brief</a>
+          </article>
+        }
+      </div>
+    </section>
+  </main>
+} @else {
+  <section class="brief-empty">
+    <div class="container">
+      <h1>Brief not found.</h1>
+      <p class="text-muted">The link is invalid or the brief was removed.</p>
+      <a class="btn btn-primary btn-lg" routerLink="/insights">Return to insights</a>
+    </div>
+  </section>
+}
+

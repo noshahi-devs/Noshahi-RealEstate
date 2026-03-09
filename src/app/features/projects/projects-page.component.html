@@ -1,0 +1,149 @@
+<section class="projects-hero">
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="hero-eyebrow"><i class="fa-solid fa-layer-group"></i> Launch pipeline</span>
+      <h1>Curated developments built for long-term value.</h1>
+      <p>
+        Explore premium residential launches, mixed-use corridors, and branded communities with verified
+        documentation and clear delivery timelines.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" routerLink="/sign-in">Schedule a private preview</a>
+        <a class="btn btn-outline-light btn-lg" href="#pipeline">See live projects</a>
+      </div>
+      <div class="hero-stats">
+        @for (stat of stats; track stat.label) {
+          <div class="stat-chip">
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.label }}</span>
+            <small>{{ stat.detail }}</small>
+          </div>
+        }
+      </div>
+    </div>
+
+    <aside class="hero-card">
+      <p class="eyebrow"><i class="fa-solid fa-bolt"></i> New allocations</p>
+      <h3>Priority inventory opens every Friday.</h3>
+      <p class="text-muted small">
+        Reserve high-demand units, receive launch pricing, and secure installment schedules tailored to your goals.
+      </p>
+      <div class="hero-card-actions">
+        <a class="btn btn-outline-primary" routerLink="/explore">Browse inventory</a>
+        <a class="btn btn-primary" routerLink="/sign-in">Talk to an advisor</a>
+      </div>
+      <div class="hero-card-tags">
+        <span>Verified documentation</span>
+        <span>Installment options</span>
+        <span>Launch price locks</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<main class="container page">
+  <section id="pipeline" class="section-space">
+    <div class="section-head">
+      <div>
+        <h2>Live Project Pipeline</h2>
+        <p class="text-muted small">High-intent developments with vetted timelines and real delivery progress.</p>
+      </div>
+      <a class="btn btn-outline-primary btn-sm" routerLink="/sign-in">Request launch access</a>
+    </div>
+
+    <div class="project-grid">
+      @for (project of projects; track project.id) {
+        <article class="project-card">
+          <div class="project-image" [style.background-image]="'url(' + project.image + ')'">
+            <span class="badge">{{ project.completion }}</span>
+          </div>
+          <div class="project-body">
+            <div class="meta">
+              <span><i class="fa-solid fa-location-dot"></i> {{ project.city }}</span>
+              <span>{{ project.units }}</span>
+            </div>
+            <h3>{{ project.name }}</h3>
+            <p class="text-muted small">{{ project.blurb }}</p>
+            <div class="project-footer">
+              <strong class="price">{{ project.startingPrice }}</strong>
+              <a class="btn btn-primary btn-sm" routerLink="/sign-in">Register interest</a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="highlights section-space">
+    <div class="section-head">
+      <div>
+        <h2>Why Buyers Trust Our Launches</h2>
+        <p class="text-muted small">Every project is screened for documentation, delivery, and rental potential.</p>
+      </div>
+    </div>
+    <div class="highlight-grid">
+      @for (item of highlights; track item.title) {
+        <article class="highlight-card">
+          <div class="icon"><i class="{{ item.icon }}"></i></div>
+          <h3>{{ item.title }}</h3>
+          <p class="text-muted small">{{ item.detail }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="timeline section-space">
+    <div class="section-head">
+      <div>
+        <h2>From Launch to Handover</h2>
+        <p class="text-muted small">We guide you through allocation, booking, and delivery milestones.</p>
+      </div>
+    </div>
+    <div class="timeline-grid">
+      @for (step of timeline; track step.step) {
+        <article class="timeline-card">
+          <span class="step">{{ step.step }}</span>
+          <h3 [innerHTML]="step.title"></h3>
+          <p class="text-muted small">{{ step.detail }}</p>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="cities section-space">
+    <div class="section-head">
+      <div>
+        <h2>City Opportunity Radar</h2>
+        <p class="text-muted small">Development momentum across Pakistan's most active markets.</p>
+      </div>
+      <a class="btn btn-outline-primary btn-sm" routerLink="/explore" fragment="cityGrid">Explore all cities</a>
+    </div>
+    <div class="city-grid">
+      @for (city of cities; track city.name) {
+        <article class="city-card">
+          <div class="city-thumb" [style.background-image]="'url(' + city.image + ')'"></div>
+          <div class="city-body">
+            <span class="city-region">{{ city.region }}</span>
+            <h3>{{ city.name }}</h3>
+            <p class="text-muted small">{{ city.summary }}</p>
+            <strong>{{ city.averagePrice }}</strong>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="cta-banner section-space">
+    <div class="cta-content">
+      <h2>Secure early-buyer advantages.</h2>
+      <p>Get private inventory access, installment plans, and verified launch documentation.</p>
+    </div>
+    <div class="cta-actions">
+      <a class="btn btn-light btn-lg" routerLink="/sign-in">Book a launch call</a>
+      <a class="btn btn-outline-light btn-lg" routerLink="/explore">Browse available homes</a>
+    </div>
+  </section>
+</main>
+
